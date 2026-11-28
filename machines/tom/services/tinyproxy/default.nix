@@ -1,4 +1,4 @@
-# https://tinyproxy.github.io/
+# https://github.com/tinyproxy/tinyproxy
 {
   services.tinyproxy = {
     enable = true;
