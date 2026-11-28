@@ -6,7 +6,7 @@ versioning is done in a continuous fashion without worries of breaking changes.
 
 ## patches
 
-- `tinyproxy`: route local slack action requests through loopback 2026-11-28
+- `tinyproxy`: route request through loopback proxied configuration 2026-11-28
 - `hermes-agent`: replace heartbeat checks with self hosting ollama 2026-11-27
 - `hermes-agent`: bump model version to latest sunshine as it rains 2026-11-21
 - `hermes-agent`: require implied mention or no explicit at request 2026-11-16
