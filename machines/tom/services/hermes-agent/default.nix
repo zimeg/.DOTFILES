@@ -31,11 +31,6 @@
         default = "gpt-6.2-sol";
         provider = "openai-api";
       };
-      # https://hermes-agent.nousresearch.com/docs/user-guide/features/browser
-      browser = {
-        executable_path = "${pkgs.chromium}/bin/chromium";
-        user_data_dir = "/var/lib/hermes/.hermes/browser";
-      };
       fallback_providers = [
         {
           model = "claude-opus-5-5";
@@ -46,6 +41,11 @@
           provider = "ollama";
         }
       ];
+      # https://hermes-agent.nousresearch.com/docs/user-guide/features/browser
+      browser = {
+        executable_path = "${pkgs.chromium}/bin/chromium";
+        user_data_dir = "/var/lib/hermes/.hermes/browser";
+      };
       # https://hermes-agent.nousresearch.com/docs/user-guide/messaging/slack
       platforms.slack = {
         require_mention = false;
