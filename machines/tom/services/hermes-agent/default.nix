@@ -41,6 +41,11 @@
           provider = "ollama";
         }
       ];
+      # https://hermes-agent.nousresearch.com/docs/user-guide/features/browser
+      browser = {
+        executable_path = "${pkgs.chromium}/bin/chromium";
+        user_data_dir = "/var/lib/hermes/.hermes/browser";
+      };
       # https://hermes-agent.nousresearch.com/docs/user-guide/messaging/slack
       platforms.slack = {
         require_mention = false;
