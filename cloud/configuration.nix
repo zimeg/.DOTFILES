@@ -92,6 +92,9 @@
                 group = "nginx";
               };
             };
+            defaults = {
+              keyType = "ec384";
+            };
           };
           services.nginx = {
             enable = true;
