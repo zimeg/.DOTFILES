@@ -6,7 +6,7 @@ versioning is done in a continuous fashion without worries of breaking changes.
 
 ## patches
 
-- `cloud`: use p-384 keys for hosted tls certificates 2026-12-04
+- `cloud`: use quantum secure p-384 key for hosted tls certificates 2026-12-04
 - `hermes-agent`: launch browsers from a packaged profiled chromium 2026-11-28
 - `tinyproxy`: route request through loopback proxied configuration 2026-11-28
 - `hermes-agent`: replace heartbeat checks with self hosting ollama 2026-11-27
