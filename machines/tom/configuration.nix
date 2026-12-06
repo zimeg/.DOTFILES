@@ -438,6 +438,11 @@
         owner = "root";
         group = "root";
       };
+      "tom/password" = {
+        owner = "root";
+        group = "root";
+        neededForUsers = true;
+      };
       "tom/sops/private" = {
         owner = config.users.users.default.name;
         group = "wheel";
@@ -508,6 +513,7 @@
           "networkmanager"
           "wheel"
         ];
+        hashedPasswordFile = config.sops.secrets."tom/password".path;
         linger = true;
         packages = with pkgs; [
           fastfetch # https://github.com/fastfetch-cli/fastfetch
