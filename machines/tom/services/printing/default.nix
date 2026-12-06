@@ -4,7 +4,7 @@
     printers = {
       ensurePrinters = [
         {
-          deviceUri = "usb://Printer/USB%20Thermal%20Printer?serial=0.0";
+          deviceUri = "usb://Printer/USB%20Thermal%20Printer?serial=0.0"; # https://github.com/zimeg/receipt-printer
           model = "raw";
           name = "thermal";
           ppdOptions = {
