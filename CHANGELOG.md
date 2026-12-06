@@ -7,6 +7,7 @@ versioning is done in a continuous fashion without worries of breaking changes.
 ## patches
 
 - `sddm`: start the local plasma desktop with automatic login as ez 2026-12-06
+- `sops`: stop provisioning the password hash for the local account 2026-12-06
 - `ci`: reference the root flake instead of search for nested steps 2026-12-05
 - `cloud`: use quantum secure p-384 key for hosted tls certificates 2026-12-04
 - `hermes-agent`: launch browsers from a packaged profiled chromium 2026-11-28
