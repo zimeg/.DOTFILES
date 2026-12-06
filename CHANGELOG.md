@@ -6,7 +6,7 @@ versioning is done in a continuous fashion without worries of breaking changes.
 
 ## patches
 
-- `printing`: configure a local queue for tom's usb thermal printer 2026-12-06
+- `printing`: declare a local raw queue for the usb thermal printer 2026-12-06
 - `sddm`: start the local plasma desktop with automatic login as ez 2026-12-06
 - `sops`: stop provisioning the password hash for the local account 2026-12-06
 - `ci`: reference the root flake instead of search for nested steps 2026-12-05
