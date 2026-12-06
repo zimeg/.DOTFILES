@@ -163,13 +163,20 @@
           modules = [
             ({ pkgs, ... }: {
               environment.systemPackages = with pkgs; [
+                bitwarden-cli
                 git
+                jq
                 restic
                 sops
-                vim
               ];
               nixpkgs = {
                 hostPlatform = "x86_64-linux";
+              };
+              programs = {
+                neovim = {
+                  defaultEditor = true;
+                  enable = true;
+                };
               };
               services = {
                 openssh = {
