@@ -1,6 +1,14 @@
 # https://github.com/sddm/sddm
 {
-  services.displayManager.sddm = {
-    enable = true;
+  services = {
+    displayManager = {
+      autoLogin = {
+        enable = true;
+        user = "ez";
+      };
+      sddm = {
+        enable = true;
+      };
+    };
   };
 }
