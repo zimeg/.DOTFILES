@@ -159,6 +159,36 @@
         };
       };
       nixosConfigurations = {
+        installer = nixpkgs.lib.nixosSystem {
+          modules = [
+            ({ pkgs, ... }: {
+              environment.systemPackages = with pkgs; [
+                bitwarden-cli
+                git
+                jq
+                restic
+                sops
+              ];
+              nixpkgs = {
+                hostPlatform = "x86_64-linux";
+              };
+              programs = {
+                neovim = {
+                  defaultEditor = true;
+                  enable = true;
+                };
+              };
+              services = {
+                openssh = {
+                  enable = false;
+                };
+              };
+              system = {
+                stateVersion = "26.11";
+              };
+            })
+          ];
+        };
         tom = nixpkgs.lib.nixosSystem {
           modules = [
             nur.modules.nixos.default

@@ -36,3 +36,8 @@ jobs:
         working-directory: ./cloud
         run: |
           nix run ..# apply -- -auto-approve
+      - name: Upload the installer
+        if: github.ref == 'refs/heads/main' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'installer')
+        run: |
+          nix build .#nixosConfigurations.installer.config.system.build.images.iso-installer --out-link result-installer
+          nix run nixpkgs#awscli2 -- s3 cp result-installer/iso/*.iso s3://cdn.o526.net/TOM.iso
