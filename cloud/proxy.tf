@@ -357,6 +357,15 @@ resource "aws_route53_record" "quintus" {
 }
 
 # https://search.opentofu.org/provider/opentofu/aws/latest/docs/resources/route53_record
+resource "aws_route53_record" "quintus_txt" {
+  name    = "quintus.sh"
+  type    = "TXT"
+  zone_id = var.proxy_hosted_zones["quintus.sh"]
+  ttl     = 300
+  records = ["zoho-verification=zb43915653.zmverify.zoho.com"]
+}
+
+# https://search.opentofu.org/provider/opentofu/aws/latest/docs/resources/route53_record
 resource "aws_route53_record" "todos" {
   name    = "todos.guide"
   type    = "A"
