@@ -45,7 +45,7 @@
       } else { });
     settings = {
       model = {
-        default = "gpt-6.3-astra";
+        default = "gpt-6.2-sol";
         provider = "openai-api";
       };
       fallback_providers = [
