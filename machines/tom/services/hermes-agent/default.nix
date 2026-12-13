@@ -63,11 +63,19 @@
         executable_path = "${pkgs.chromium}/bin/chromium";
         user_data_dir = "/var/lib/hermes/.hermes/browser";
       };
+      # https://hermesagent.com/marketplace/advanced-delegation
       delegation = {
         backend = "model_map";
         backends = {
           model_map = {
+            default = "astra";
             options = [
+              {
+                description = "Default for delegated implementation, coding, and research.";
+                model = "gpt-6.3-astra";
+                name = "astra";
+                provider = "openai-api";
+              }
               {
                 description = "Read-only planning for complex coding, architecture, and ambiguous tradeoffs. Return options, risks, and verification steps; leave execution to the parent.";
                 model = "claude-opus-5-5";
