@@ -68,7 +68,6 @@
         backend = "model_map";
         backends = {
           model_map = {
-            default = "code";
             options = [
               {
                 description = "Design architecture and implementation plans. Compare tradeoffs and define verification steps; leave code changes to the code route.";
