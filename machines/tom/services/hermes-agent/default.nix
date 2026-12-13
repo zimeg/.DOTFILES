@@ -38,8 +38,7 @@
     hermesHomeFiles = {
       "SOUL.md" = ./SOUL.md;
     };
-    # Advanced Delegation requires Hermes >= 0.22.5. Use a verified release floor
-    # while the upstream Nix package still reports the placeholder 0.0.0.
+    # https://github.com/NousResearch/hermes-agent/blob/main/nix/hermes-agent.nix
     package =
       let
         upstream = options.services.hermes-agent.package.default;
