@@ -362,7 +362,37 @@ resource "aws_route53_record" "quintus_txt" {
   type    = "TXT"
   zone_id = var.proxy_hosted_zones["quintus.sh"]
   ttl     = 300
-  records = ["zoho-verification=zb43915653.zmverify.zoho.com"]
+  records = [
+    "v=spf1 include:zohomail.com ~all",
+    "zoho-verification=zb43915653.zmverify.zoho.com",
+  ]
+}
+
+# https://search.opentofu.org/provider/opentofu/aws/latest/docs/resources/route53_record
+resource "aws_route53_record" "quintus_zeptomail_bounce" {
+  name    = "bounce-zem.quintus.sh"
+  type    = "CNAME"
+  zone_id = var.proxy_hosted_zones["quintus.sh"]
+  ttl     = 300
+  records = ["cluster89.zeptomail.com"]
+}
+
+# https://search.opentofu.org/provider/opentofu/aws/latest/docs/resources/route53_record
+resource "aws_route53_record" "quintus_zeptomail_dkim" {
+  name    = "9223915._domainkey.quintus.sh"
+  type    = "TXT"
+  zone_id = var.proxy_hosted_zones["quintus.sh"]
+  ttl     = 300
+  records = ["k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCrTq6YQqWZATxv1pBt09FGdrnqXsDBtCDUL1cSVWsLeo7pyNDEHxI10NTcEP85I2O67DYogko84Zw5da/xYrQ1olMIe7pDg5z6WFdQu6v8T6Tk+1+m3saR1SsiiwwcnMccpd3uVNqaMw9DcjEBahdkmSjWUjmQcgJ9Zj7FfwJOEQIDAQAB"]
+}
+
+# https://search.opentofu.org/provider/opentofu/aws/latest/docs/resources/route53_record
+resource "aws_route53_record" "quintus_zoho_dkim" {
+  name    = "zmail._domainkey.quintus.sh"
+  type    = "TXT"
+  zone_id = var.proxy_hosted_zones["quintus.sh"]
+  ttl     = 300
+  records = ["v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCTQC6OFJnM0qHtkp2ZVBKv4YH5QeB6Bm2AVV8Eth6/esMQfPd7H2Hm1snimeCdGNNP0hmcB3HqgR86k6c+rtaa4LJwAT0jUduTDbrC/LJeDlk5DRrIZAC5P0Olapo9p2bA02/NM0EbzyRHnntJErz2IFR/oHNNO71Ep8u8LKzNjQIDAQAB"]
 }
 
 # https://search.opentofu.org/provider/opentofu/aws/latest/docs/resources/route53_record
