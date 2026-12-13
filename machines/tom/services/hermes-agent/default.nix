@@ -68,18 +68,18 @@
         backend = "model_map";
         backends = {
           model_map = {
-            default = "astra";
+            default = "code";
             options = [
               {
-                description = "Default for delegated implementation, coding, and research.";
+                description = "Design architecture and implementation plans. Compare tradeoffs and define verification steps; leave code changes to the code route.";
                 model = "gpt-6.3-astra";
-                name = "astra";
+                name = "architect";
                 provider = "openai-api";
               }
               {
-                description = "Read-only planning for complex coding, architecture, and ambiguous tradeoffs. Return options, risks, and verification steps; leave execution to the parent.";
+                description = "Implement scoped code changes and run relevant tests. Follow the architecture plan when one is provided.";
                 model = "claude-opus-5-5";
-                name = "plan";
+                name = "code";
                 provider = "anthropic";
                 reasoning_effort = "high";
               }
