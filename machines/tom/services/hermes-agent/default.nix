@@ -38,11 +38,16 @@
     hermesHomeFiles = {
       "SOUL.md" = ./SOUL.md;
     };
-    package = options.services.hermes-agent.package.default.override (args:
-      if args.rev == "8422e54df36f42371f31b8fbee653e7c801edcbd" then {
-        distance = 1319;
-        version = "0.23.0";
-      } else { });
+    # Advanced Delegation requires Hermes >= 0.22.5. Use a verified release floor
+    # while the upstream Nix package still reports the placeholder 0.0.0.
+    package =
+      let
+        upstream = options.services.hermes-agent.package.default;
+      in
+      if upstream.version == "0.0.0" then
+        upstream.override { version = "0.23.0"; }
+      else
+        upstream;
     settings = {
       model = {
         default = "gpt-6.2-sol";
