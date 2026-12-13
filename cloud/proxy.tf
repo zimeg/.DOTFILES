@@ -356,6 +356,24 @@ resource "aws_route53_record" "quintus" {
   records = [aws_eip.redirect.public_ip]
 }
 
+import {
+  to = aws_route53_record.quintus_mx
+  id = "${var.proxy_hosted_zones["quintus.sh"]}_quintus.sh_MX"
+}
+
+# https://search.opentofu.org/provider/opentofu/aws/latest/docs/resources/route53_record
+resource "aws_route53_record" "quintus_mx" {
+  name    = "quintus.sh"
+  type    = "MX"
+  zone_id = var.proxy_hosted_zones["quintus.sh"]
+  ttl     = 600
+  records = [
+    "10 mx.zoho.com.",
+    "20 mx2.zoho.com.",
+    "50 mx3.zoho.com.",
+  ]
+}
+
 # https://search.opentofu.org/provider/opentofu/aws/latest/docs/resources/route53_record
 resource "aws_route53_record" "quintus_txt" {
   name    = "quintus.sh"

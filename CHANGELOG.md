@@ -6,6 +6,7 @@ versioning is done in a continuous fashion without worries of breaking changes.
 
 ## patches
 
+- `dns`: stage the inbound mail cutover to zoho mail for quintus.sh 2026-12-13
 - `dns`: add outbound mail authentication for the quintus.sh domain 2026-12-12
 - `dns`: add the zoho mail domain verification token for quintus.sh 2026-12-09
 - `printing`: declare a local raw queue for the usb thermal printer 2026-12-06
