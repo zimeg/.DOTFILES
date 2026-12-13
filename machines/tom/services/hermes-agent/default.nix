@@ -1,5 +1,5 @@
 # https://github.com/NousResearch/hermes-agent
-{ config, pkgs, ... }:
+{ config, options, pkgs, ... }:
 {
   services.hermes-agent = {
     enable = true;
@@ -23,9 +23,30 @@
       pkgs.ripgrep # https://github.com/BurntSushi/ripgrep
       pkgs.sops # https://github.com/getsops/sops
     ];
+    extraPlugins = [
+      (pkgs.runCommand "advanced-delegation" {
+        src = pkgs.fetchFromGitHub {
+          owner = "NousResearch";
+          repo = "hermes-official-plugins";
+          rev = "a2cd37a61a887b9f82125be046bb7e096e349610";
+          hash = "sha256-qf8kYy+2cY9/fK4lZZkymNTcrUxJ9PZukwF5b2MdlOo=";
+        };
+      } ''
+        cp -r "$src/advanced-delegation" "$out"
+      '')
+    ];
     hermesHomeFiles = {
       "SOUL.md" = ./SOUL.md;
     };
+    # https://github.com/NousResearch/hermes-agent/blob/main/nix/hermes-agent.nix
+    package =
+      let
+        upstream = options.services.hermes-agent.package.default;
+      in
+      if upstream.version == "0.0.0" then
+        upstream.override { version = "0.23.0"; }
+      else
+        upstream;
     settings = {
       model = {
         default = "gpt-6.2-sol";
@@ -46,6 +67,29 @@
         executable_path = "${pkgs.chromium}/bin/chromium";
         user_data_dir = "/var/lib/hermes/.hermes/browser";
       };
+      # https://hermesagent.com/marketplace/advanced-delegation
+      delegation = {
+        backend = "model_map";
+        backends = {
+          model_map = {
+            options = [
+              {
+                description = "Design architecture and implementation plans. Compare tradeoffs and define verification steps; leave code changes to the code route.";
+                model = "gpt-6.3-astra";
+                name = "architect";
+                provider = "openai-api";
+              }
+              {
+                description = "Implement scoped code changes and run relevant tests. Follow the architecture plan when one is provided.";
+                model = "claude-opus-5-5";
+                name = "code";
+                provider = "anthropic";
+                reasoning_effort = "high";
+              }
+            ];
+          };
+        };
+      };
       # https://hermes-agent.nousresearch.com/docs/user-guide/messaging/slack
       platforms.slack = {
         require_mention = false;
@@ -53,6 +97,11 @@
           native_task_cards = true;
           rich_blocks = true;
         };
+      };
+      plugins = {
+        enabled = [
+          "advanced-delegation"
+        ];
       };
       providers = {
         ollama = {
