@@ -19,9 +19,15 @@ function help {
 
 # Download tooling for dependencies
 function install {
+    if [ "$(id -u)" -eq 0 ] && ! getent group nixbld >/dev/null; then
+        groupadd --system nixbld
+        for n in $(seq 1 8); do
+            useradd --system --no-create-home --home-dir /var/empty --gid nixbld --groups nixbld --shell /usr/sbin/nologin "nixbld$n"
+        done
+    fi
     if [ "$(id -u)" -eq 0 ] && [ ! -f /etc/nix/nix.conf ]; then
         mkdir -p /etc/nix
-        printf "build-users-group =\nexperimental-features = nix-command flakes\nsandbox = false\n" >/etc/nix/nix.conf
+        printf "experimental-features = nix-command flakes\nsandbox = false\n" >/etc/nix/nix.conf
     fi
     if ! command -v nix >/dev/null; then
         sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install) --no-daemon --yes
