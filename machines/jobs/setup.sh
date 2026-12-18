@@ -3,6 +3,9 @@
 # Exit after errors
 set -eo pipefail
 
+# Name the user for shells that skip a login
+export USER="${USER:-$(id -un)}"
+
 # Find the flake from this script
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
