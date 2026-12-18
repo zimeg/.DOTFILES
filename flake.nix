@@ -158,6 +158,19 @@
           ];
         };
       };
+      homeConfigurations = {
+        jobs = inputs.home-manager.lib.homeManagerConfiguration {
+          extraSpecialArgs = {
+            inherit inputs;
+          };
+          modules = [
+            ./machines/jobs/home.nix
+            ./programs/home.nix
+            nur.modules.homeManager.default
+          ];
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        };
+      };
       nixosConfigurations = {
         tom = nixpkgs.lib.nixosSystem {
           modules = [
