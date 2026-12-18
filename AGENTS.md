@@ -7,6 +7,7 @@ This file provides guidance to coding agents when working with code in this repo
 This repository is a Nix flake that manages:
 - `tom`: a NixOS desktop/server with impermanence, self-hosted services, and GitHub runners
 - `puma`, `tim`, and `work`: macOS machines managed with `nix-darwin`
+- `jobs`: headless Linux containers managed with standalone Home Manager
 - shared user tooling through Home Manager in `programs/`
 - cloud infrastructure for the public reverse proxy in `cloud/` using OpenTofu
 
@@ -45,6 +46,13 @@ nix build .#darwinConfigurations.eztim25.local.system       # build tim
 nix build .#darwinConfigurations.edenzim-ltmbn8v.internal.salesforce.com.system  # build work
 ```
 
+**Linux containers (jobs):**
+```bash
+./machines/jobs/setup.sh install   # install nix, then apply the home configuration
+./machines/jobs/setup.sh switch    # apply home changes
+nix build .#homeConfigurations.jobs.activationPackage  # build without applying
+```
+
 **Cloud infrastructure:**
 ```bash
 nix develop          # enter shell with opentofu
@@ -67,7 +75,7 @@ systemctl restart <service>            # restart service
 
 ## Architecture
 
-This is a Nix flake managing four machines with Home Manager, sops-nix for secrets, and impermanence for ephemeral root on NixOS.
+This is a Nix flake managing four machines and a container home with Home Manager, sops-nix for secrets, and impermanence for ephemeral root on NixOS.
 
 ### Machines
 
@@ -77,6 +85,7 @@ This is a Nix flake managing four machines with Home Manager, sops-nix for secre
 | puma | ezmbp24.local | macOS (aarch64-darwin) | Personal laptop |
 | tim | eztim25.local | macOS (aarch64-darwin) | Home server, GitHub runners |
 | work | edenzim-ltmbn8v.internal.salesforce.com | macOS (aarch64-darwin) | Work laptop |
+| jobs | any | Linux container (x86_64-linux) | Home Manager only, as root, with no system configuration |
 
 ### Configuration Layers
 

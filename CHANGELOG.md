@@ -6,6 +6,7 @@ versioning is done in a continuous fashion without worries of breaking changes.
 
 ## patches
 
+- `jobs`: add a home configuration to headless linux job containers 2026-12-17
 - `hermes`: route architecture to astra and implementations to opus 2026-12-13
 - `dns`: stage the inbound mail cutover to zoho mail for quintus.sh 2026-12-13
 - `dns`: add outbound mail authentication for the quintus.sh domain 2026-12-12
