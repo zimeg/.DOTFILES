@@ -71,6 +71,9 @@ jobs:
       - name: Insure nixos builds
         run: |
           nix build .#nixosConfigurations.tom.config.system.build.toplevel
+      - name: Insure jobs home builds
+        run: |
+          nix build .#homeConfigurations.jobs.activationPackage
       - name: Save changed version
         if: github.event_name != 'pull_request'
         run: |
