@@ -6,6 +6,7 @@ versioning is done in a continuous fashion without worries of breaking changes.
 
 ## patches
 
+- `hermes-agent`: save an x token for posting tweets after releases 2026-12-30
 - `hermes-agent`: build against its own pinned nixpkgs for patchelf 2026-12-21
 - `sops`: rotate credentials for emporiac runner for confident test 2026-12-20
 - `hermes`: route architecture to astra and implementations to opus 2026-12-13
