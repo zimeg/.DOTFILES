@@ -7,7 +7,7 @@ on:
     branches:
       - "*"
 concurrency:
-  group: cloud-state
+  group: clouded
   queue: max
 jobs:
   infrastruct:
