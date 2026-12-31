@@ -6,6 +6,9 @@ on:
   pull_request:
     branches:
       - "*"
+concurrency:
+  group: cloud-state
+  queue: max
 jobs:
   infrastruct:
     name: Infrastructural adaptations
@@ -20,6 +23,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event_name == 'push' && github.ref || '' }}
       - name: Synchronize existing resources
         working-directory: ./cloud
         run: |
