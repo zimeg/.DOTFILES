@@ -62,6 +62,7 @@
     ./security/polkit
     ./security/rtkit
     ./security/sudo
+    ./services/bluesky-pds
     ./services/caddy
     ./services/github-runners
     ./services/hermes-agent
@@ -114,6 +115,7 @@
       "/srv/minecraft"
       "/var/lib/hermes"
       "/var/lib/nixos"
+      "/var/lib/pds"
       "/var/lib/slack"
       "/var/lib/soft-serve"
       "/var/lib/systemd/coredump"
@@ -189,6 +191,13 @@
         123 # NTP
         51820 # Wireguard
       ];
+      interfaces = {
+        wg0 = {
+          allowedTCPPorts = [
+            2583 # Bluesky PDS
+          ];
+        };
+      };
     };
     wireguard = {
       interfaces.wg0 = {
@@ -233,6 +242,20 @@
         owner = "minecraft";
         group = "minecraft";
         sopsFile = ./services/restic/vault.minecraft.env;
+      };
+      "aws/iam/pds" = {
+        format = "dotenv";
+        owner = "pds";
+        group = "pds";
+        sopsFile = ./services/restic/vault.pds.env;
+      };
+      "bluesky-pds/env" = {
+        format = "dotenv";
+        owner = "pds";
+        group = "pds";
+        mode = "0400";
+        restartUnits = [ "bluesky-pds.service" ];
+        sopsFile = ./services/bluesky-pds/vault.env;
       };
       "coffee/env" = {
         format = "dotenv";
@@ -393,6 +416,10 @@
       "restic/minecraft" = {
         owner = "minecraft";
         group = "minecraft";
+      };
+      "restic/pds" = {
+        owner = "pds";
+        group = "pds";
       };
       "slack/begut/env" = {
         format = "dotenv";
