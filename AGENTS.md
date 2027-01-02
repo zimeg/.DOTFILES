@@ -125,6 +125,7 @@ For new top-level domains (not subdomains of existing zones), also add the zone 
 | dev.o526.net | 3000 | blog preview |
 | git.o526.net | 23231 (SSH stream) | soft-serve |
 | o526.net | 4321 | blog |
+| pds.o526.net | 2583 | Bluesky PDS |
 | quintus.sh | 5000 | quintus |
 | todos.guide | 8082 | todos |
 | tom.o526.net | 25565 (TCP stream) | minecraft |

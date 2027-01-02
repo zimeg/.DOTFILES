@@ -42,5 +42,26 @@
         Persistent = true;
       };
     };
+    pds = {
+      initialize = true;
+      user = "pds";
+      environmentFile = "/run/secrets/aws/iam/pds";
+      passwordFile = "/run/secrets/restic/pds";
+      repository = "s3:s3.us-east-1.amazonaws.com/tom.pds";
+      paths = [
+        "/var/lib/pds"
+      ];
+      pruneOpts = [
+        "--keep-hourly 24"
+        "--keep-daily 5"
+        "--keep-weekly 6"
+        "--keep-monthly 12"
+        "--keep-yearly 60"
+      ];
+      timerConfig = {
+        OnCalendar = "hourly";
+        Persistent = true;
+      };
+    };
   };
 }
