@@ -6,6 +6,7 @@ versioning is done in a continuous fashion without worries of breaking changes.
 
 ## patches
 
+- `cloud`: expose auth.dev.maintainers.coffee for OAuth connections 2027-01-01
 - `ci`: queue cloud plans and applies to avoid state lock conflicts 2026-12-31
 - `coffee`: save a feedback webhook to receive ideas or issue alert 2026-12-30
 - `hermes-agent`: save an x token for posting tweets after releases 2026-12-30

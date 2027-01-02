@@ -63,6 +63,10 @@
                 email = "zim@o526.net";
                 group = "nginx";
               };
+              "auth.dev.maintainers.coffee" = {
+                email = "hello@maintainers.coffee";
+                group = "nginx";
+              };
               "dev.maintainers.coffee" = {
                 email = "hello@maintainers.coffee";
                 group = "nginx";
@@ -130,6 +134,17 @@
                 locations."/" = {
                   proxyPass = "http://10.100.0.2:8083";
                   proxyWebsockets = false;
+                };
+              };
+              "auth.dev.maintainers.coffee" = {
+                enableACME = true;
+                extraConfig = ''
+                  access_log off;
+                '';
+                forceSSL = true;
+                locations."/" = {
+                  proxyPass = "http://10.100.0.2:8086";
+                  recommendedProxySettings = true;
                 };
               };
               "dev.maintainers.coffee" = {
