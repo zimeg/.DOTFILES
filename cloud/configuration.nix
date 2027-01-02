@@ -79,6 +79,10 @@
                 email = "zim@o526.net";
                 group = "nginx";
               };
+              "pds.o526.net" = {
+                email = "zim@o526.net";
+                group = "nginx";
+              };
               "quintus.sh" = {
                 email = "calendar@quintus.sh";
                 group = "nginx";
@@ -165,6 +169,21 @@
                 locations."/" = {
                   proxyPass = "http://10.100.0.2:4321";
                   proxyWebsockets = false;
+                };
+              };
+              "pds.o526.net" = {
+                enableACME = true;
+                extraConfig = ''
+                  client_max_body_size 300m;
+                '';
+                forceSSL = true;
+                locations."/" = {
+                  extraConfig = ''
+                    proxy_read_timeout 1h;
+                  '';
+                  proxyPass = "http://10.100.0.2:2583";
+                  proxyWebsockets = true;
+                  recommendedProxySettings = true;
                 };
               };
               "quintus.sh" = {
