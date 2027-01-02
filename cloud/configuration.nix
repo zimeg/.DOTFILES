@@ -67,6 +67,10 @@
                 email = "hello@maintainers.coffee";
                 group = "nginx";
               };
+              "auth.maintainers.coffee" = {
+                email = "hello@maintainers.coffee";
+                group = "nginx";
+              };
               "dev.maintainers.coffee" = {
                 email = "hello@maintainers.coffee";
                 group = "nginx";
@@ -144,6 +148,17 @@
                 forceSSL = true;
                 locations."/" = {
                   proxyPass = "http://10.100.0.2:8086";
+                  recommendedProxySettings = true;
+                };
+              };
+              "auth.maintainers.coffee" = {
+                enableACME = true;
+                extraConfig = ''
+                  access_log off;
+                '';
+                forceSSL = true;
+                locations."/" = {
+                  proxyPass = "http://10.100.0.2:8087";
                   recommendedProxySettings = true;
                 };
               };
