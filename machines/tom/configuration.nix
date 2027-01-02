@@ -182,8 +182,8 @@
         8083 # Endpoints
         8084 # Coffee production
         8085 # Coffee development
-        8086 # Coffee development OAuth
-        8087 # Coffee production OAuth
+        8086 # Coffee production OAuth
+        8087 # Coffee development OAuth
         23231 # Soft Serve
         25565 # Minecraft
       ];

@@ -147,7 +147,7 @@
                 '';
                 forceSSL = true;
                 locations."/" = {
-                  proxyPass = "http://10.100.0.2:8086";
+                  proxyPass = "http://10.100.0.2:8087";
                   recommendedProxySettings = true;
                 };
               };
@@ -158,7 +158,7 @@
                 '';
                 forceSSL = true;
                 locations."/" = {
-                  proxyPass = "http://10.100.0.2:8087";
+                  proxyPass = "http://10.100.0.2:8086";
                   recommendedProxySettings = true;
                 };
               };
